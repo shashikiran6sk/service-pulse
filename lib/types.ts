@@ -51,3 +51,46 @@ export interface ValidatedDataset {
   issues: DataQualityIssue[];
   metadata: DatasetMetadata;
 }
+
+export interface UsageMetrics {
+  observations: number;
+  calculationWarnings: string[];
+  totalRequests: number | null;
+  totalErrors: number | null;
+  errorRate: number | null;
+  netReportedCost: number | null;
+  maxReportedP95: number | null;
+  eligibleRecords: {
+    requests: number;
+    errors: number;
+    reliability: number;
+    cost: number;
+    latency: number;
+  };
+  errorRateBasis: { requests: number | null; errors: number | null };
+}
+
+export interface AppliedFilters {
+  service: string | null;
+}
+
+export interface DailyMetrics extends UsageMetrics {
+  date: string;
+}
+
+export interface ServiceSummary extends UsageMetrics {
+  service: string;
+  regions: string[];
+}
+
+export interface UsageResponse {
+  metadata: DatasetMetadata;
+  filters: AppliedFilters;
+  summary: UsageMetrics;
+  timeSeries: DailyMetrics[];
+  services: ServiceSummary[];
+  dataQuality: {
+    datasetIssues: DataQualityIssue[];
+    selectionIssues: DataQualityIssue[];
+  };
+}
