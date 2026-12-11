@@ -3,10 +3,18 @@
 Service Operations Dashboard for exploring historical service usage, reliability
 and reported cost.
 
-This foundation contains a Next.js App Router application with React, strict
-TypeScript, Tailwind CSS and ESLint, plus the original dataset and a tested Zod
-validation layer and a service-filtered analytics API. The dashboard will follow
-in a separate pull request.
+ServicePulse combines a service-filtered operations dashboard with a small Next.js
+API, strict TypeScript, Tailwind CSS and a tested Zod validation layer.
+
+The dashboard includes three KPIs, daily request and error-rate charts, a service
+performance table, service drill-down, reset, data notes and loading/error/empty
+states. It consumes the API; UI components do not calculate business metrics.
+In-flight requests are aborted when filters change, and results for an old
+selection are hidden while the current selection loads.
+
+![ServicePulse desktop dashboard](docs/screenshots/desktop.png)
+
+[Actual 390px mobile capture](docs/screenshots/mobile.png)
 
 ## Getting started
 
@@ -41,8 +49,7 @@ configured.
 The unchanged source is included at `data/service-usage.json`. The server-only
 `lib/dataset.ts` loader imports this file and calls the pure `validateDataset`
 function. Static imports let Next.js bundle the file for server deployments.
-The API uses the loader and validation layer; the placeholder page does not
-display the dataset yet.
+The API uses the loader and validation layer; the dashboard fetches API results.
 
 Validation preserves valid fields, reports unavailable values and explicitly
 accounts for excluded source rows. See [data quality findings](docs/data-quality.md)
