@@ -43,8 +43,8 @@ particular cause. No arbitrary outlier exclusion is applied.
 
 Independent Python calculations on the source, counting the exact repeat once,
 give 44,817,354 requests, 168,255 errors, a 0.37542377% weighted error rate and
-$16,730.00 net reported cost. These are reference totals for the analytics PR;
-the application does not implement these KPIs yet.
+$16,730.00 net reported cost. The API's regression tests compare its aggregates
+against these independently calculated reference totals.
 
 ## Validation contract and limitations
 
@@ -67,8 +67,8 @@ use an empty `sourceRows` array and list the absent dates.
   group; no source establishes which observation should win. Full raw values,
   including additional fields, participate in comparison.
 - A malformed dataset root raises a clear error rather than pretending the data
-  is empty. A future API handler must turn unexpected load failures into an HTTP
-  error. Empty arrays are supported.
+  is empty. The API handler catches unexpected load failures and returns a generic
+  HTTP 500. Empty arrays are supported.
 - Coverage metadata includes valid observed identities, including quarantined
   conflicts, so omissions remain visible. Gap warnings use usable observations.
 - Reported p95 values cannot reconstruct the overall request-level percentile.
