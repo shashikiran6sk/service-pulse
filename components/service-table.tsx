@@ -98,7 +98,7 @@ export function ServiceTable({
       </div>
       <p className="border-t border-slate-100 px-5 py-3 text-xs text-slate-500">
         Reported p95 values do not reconstruct an overall percentile. Net cost
-        includes reported credits.
+        retains negative reported amounts.
       </p>
     </section>
   );
