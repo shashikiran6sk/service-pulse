@@ -250,7 +250,7 @@ export function Dashboard() {
               <p className="mt-3 text-xs text-slate-500">
                 USD · {summary.eligibleRecords.cost} eligible observations
                 {issues.some((issue) => issue.code === "negative-cost")
-                  ? " · includes a reported credit"
+                  ? " · includes negative reported cost"
                   : ""}
               </p>
             </article>
